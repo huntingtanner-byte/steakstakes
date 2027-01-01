@@ -2,297 +2,346 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Steak Stakes</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steak Stakes 2027</title>
+<meta name="description" content="Three friends, three tickers, one free steak. Live standings for the 2027 bet: Micron vs Strategy vs AST SpaceMobile.">
+<meta name="theme-color" content="#15110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%A9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+  /* Steak Stakes 2027. A steakhouse at night: cast iron ground, oxblood leather for the lead, brass for the house,
+     and butcher paper for anything printed (the roast menu, last year's check). One type family, Archivo, set narrow for signage. */
   :root {
-    --bg-dark: #0c0a09; --bg-card: #1c1917; --bg-card-hover: #292524;
-    --gold: #f59e0b; --gold-light: #fbbf24; --gold-dim: #92400e;
-    --red: #ef4444; --green: #22c55e;
-    --text: #fafaf9; --text-dim: #a8a29e; --text-muted: #78716c; --border: #292524;
-    --asts-color: #e8a838; --btc-color: #f7931a; --mstr-color: #e87430;
+    --grill: #15110f; --iron: #1e1916; --iron-hi: #2a231f; --seam: #3b322c;
+    --bone: #f5eee4; --ash: #b8ada2; --smoke: #8b7f74;
+    --brass: #e3ab3f; --oxblood: #6b1118; --oxblood-hi: #8a1a22; --blush: #f3cbbd;
+    --up: #56d183; --down: #ff6f61;
+    --paper: #f2e8d5; --paper-line: #d9c9ab; --ink: #241a13; --ink-soft: #66574a; --stamp: #9c1c1c;
+    --mu: #74b6ff; --mstr: #f7931a; --asts: #b99cf7;
+    --sign: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --slip: "Courier Prime", "Courier New", Courier, monospace;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--bg-dark); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
-  body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse at 20% 0%, rgba(245,158,11,0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, rgba(239,68,68,0.04) 0%, transparent 50%); pointer-events: none; }
-  .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; position: relative; z-index: 1; }
-  .header { text-align: center; margin-bottom: 2rem; animation: fadeInDown 0.8s ease-out; }
-  .header-icon { font-size: 3rem; margin-bottom: 0.5rem; display: inline-block; animation: sizzle 2s ease-in-out infinite; }
-  @keyframes sizzle { 0%,100%{transform:scale(1) rotate(0)} 25%{transform:scale(1.05) rotate(-2deg)} 75%{transform:scale(1.05) rotate(2deg)} }
-  .header h1 { font-family:'Playfair Display',serif; font-weight:900; font-size:3.5rem; letter-spacing:-0.02em; background:linear-gradient(135deg,var(--gold-light),var(--gold),#d97706); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.1; }
-  .header .subtitle { font-family:'JetBrains Mono',monospace; color:var(--text-muted); font-size:0.85rem; margin-top:0.75rem; letter-spacing:0.15em; text-transform:uppercase; }
-  .header .tagline { color:var(--text-dim); font-size:1.05rem; margin-top:0.5rem; font-style:italic; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--grill); color: var(--bone); font-family: var(--body); font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-x: hidden; }
+  h1, h2, h3 { font-family: var(--sign); font-stretch: 68%; font-weight: 800; line-height: 1; letter-spacing: 0; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 22px 16px 56px; }
+  .panel { background: var(--iron); border: 1px solid var(--seam); border-radius: 18px; padding: 18px 16px; margin-top: 16px; }
+  .panel > h2 { font-size: 26px; text-transform: uppercase; }
+  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--ash); }
 
-  /* ROCKET RACE */
-  .rocket-race { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:1.5rem 1.5rem 1.5rem 1.5rem; margin-bottom:2rem; position:relative; overflow:hidden; animation:fadeInUp 0.8s ease-out 0.15s both; max-width:100%; }
-  .rocket-race::before { content:''; position:absolute; top:0; right:0; width:80px; height:100%; background:linear-gradient(to left,rgba(245,158,11,0.1),transparent); border-radius:0 16px 16px 0; pointer-events:none; }
-  .race-title { font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-muted); margin-bottom:1rem; }
-  .moon-label { position:absolute; right:1.2rem; top:50%; transform:translateY(-50%); font-size:2.2rem; opacity:0.6; }
-  .rocket-lane { display:flex; align-items:center; margin-bottom:0.85rem; height:38px; }
-  .rocket-lane:last-child { margin-bottom:0; }
-  .rocket-name { font-family:'JetBrains Mono',monospace; font-size:0.8rem; font-weight:600; width:75px; flex-shrink:0; }
-  .rocket-track { flex:1; height:8px; background:var(--bg-card-hover); border-radius:4px; position:relative; margin-right:4.5rem; }
-  .rocket-fill { height:100%; border-radius:4px; transition:width 1.5s ease-out; position:relative; min-width:8px; }
-  .rocket-fill[data-player="ryan"] { background:linear-gradient(90deg,var(--asts-color),#c77d1a); }
-  .rocket-fill[data-player="hunting"] { background:linear-gradient(90deg,var(--btc-color),#e0a030); }
-  .rocket-fill[data-player="jay"] { background:linear-gradient(90deg,var(--mstr-color),#d05020); }
-  .rocket-emoji { position:absolute; right:-20px; top:50%; transform:translateY(-50%); font-size:1.4rem; }
-  .rocket-pct { font-family:'JetBrains Mono',monospace; font-size:0.75rem; font-weight:700; position:absolute; right:-70px; top:50%; transform:translateY(-50%); white-space:nowrap; }
+  /* Masthead */
+  .mast-top { display: flex; align-items: center; justify-content: space-between; }
+  .mast-steak { font-size: 40px; line-height: 1; }
+  .mast-stamp { display: inline-flex; align-items: baseline; gap: 8px; border: 2px solid var(--brass); color: var(--brass); border-radius: 10px; padding: 5px 12px 4px; transform: rotate(-4deg); font-family: var(--sign); font-stretch: 75%; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .mast-stamp b { font-size: 22px; font-weight: 900; letter-spacing: 0.02em; }
+  .mast-title { font-stretch: 62%; font-weight: 900; font-size: clamp(76px, 25vw, 168px); line-height: 0.84; text-transform: uppercase; margin-top: 12px; color: var(--bone); }
+  .mast-title span { display: block; }
+  .mast-sub { font-family: var(--sign); font-stretch: 75%; font-weight: 700; font-size: 20px; color: var(--brass); margin-top: 14px; }
+  .mast-tag { color: var(--ash); font-size: 16px; margin-top: 2px; }
+  .mast-stakes { color: var(--ash); font-size: 16px; margin-top: 10px; }
+  .mast-stakes b { color: var(--bone); font-weight: 700; }
 
-  /* LEADER */
-  .leader-banner { background:linear-gradient(135deg,var(--gold-dim),#78350f); border:1px solid var(--gold); border-radius:16px; padding:1.5rem 2rem; text-align:center; margin-bottom:2rem; position:relative; overflow:hidden; animation:fadeInUp 0.8s ease-out 0.2s both; }
-  .leader-banner::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.02) 10px,rgba(255,255,255,0.02) 20px); }
-  .leader-banner .crown{font-size:2rem} .leader-banner .leader-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);margin-top:0.25rem}
-  .leader-banner .leader-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-top:0.25rem} .leader-banner .leader-gain{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;margin-top:0.25rem}
-  .leader-banner .leader-quip{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-top:0.5rem;font-style:italic}
-  .leader-lead{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--gold-light);margin-top:0.25rem}
+  /* Season clock */
+  .season { margin-top: 22px; }
+  .season-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--ash); }
+  .season-track { height: 6px; background: var(--iron-hi); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .season-fill { height: 100%; width: 0; min-width: 6px; background: var(--brass); border-radius: 3px; }
 
-  /* CARDS */
-  .cards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:2rem; }
-  .card { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:1.75rem; position:relative; overflow:hidden; transition:all 0.3s ease; animation:fadeInUp 0.8s ease-out both; }
-  .card:nth-child(1){animation-delay:0.3s} .card:nth-child(2){animation-delay:0.4s} .card:nth-child(3){animation-delay:0.5s}
-  .card:hover{background:var(--bg-card-hover);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
-  .card.leading{border-color:var(--gold);box-shadow:0 0 30px rgba(245,158,11,0.1)}
-  .card-accent{position:absolute;top:0;left:0;right:0;height:3px}
-  .card[data-player="ryan"] .card-accent{background:var(--asts-color)} .card[data-player="hunting"] .card-accent{background:var(--btc-color)} .card[data-player="jay"] .card-accent{background:var(--mstr-color)}
-  .card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}
-  .player-info .player-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700}
-  .player-info .ticker{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;color:var(--text-muted);margin-top:0.15rem}
-  .card[data-player="ryan"] .ticker{color:var(--asts-color)} .card[data-player="hunting"] .ticker{color:var(--btc-color)} .card[data-player="jay"] .ticker{color:var(--mstr-color)}
-  .player-logo{width:56px;height:56px;border-radius:12px;background:#111;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;padding:4px}
-  .player-logo img{max-width:100%;max-height:100%;object-fit:contain}
-  .price-current{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;margin-bottom:0.5rem}
-  .price-start{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem}
-  .change-row{display:flex;gap:1rem;align-items:center}
-  .change-badge{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;padding:0.4rem 0.75rem;border-radius:8px;display:inline-flex;align-items:center;gap:0.35rem}
-  .change-badge.positive{background:rgba(34,197,94,0.15);color:var(--green);border:1px solid rgba(34,197,94,0.2)}
-  .change-badge.negative{background:rgba(239,68,68,0.15);color:var(--red);border:1px solid rgba(239,68,68,0.2)}
-  .change-dollar{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--text-dim)}
-  .rank-badge{position:absolute;bottom:1rem;right:1.25rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted)}
-  .card.leading .rank-badge{color:var(--gold)}
-  .threshold{margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text-dim);line-height:1.6;padding-bottom:1.5rem}
-  .threshold .target-price{font-weight:700;color:var(--gold-light)}
-  .threshold.leading-threshold .target-price{color:var(--green)}
+  /* Who eats */
+  .now { background: var(--oxblood); border: 1px solid var(--oxblood-hi); border-radius: 18px; padding: 20px 18px 22px; margin-top: 16px; }
+  .now-kicker { color: var(--blush); font-size: 15px; }
+  .now-headline { font-stretch: 62%; font-weight: 900; font-size: clamp(54px, 16.5vw, 112px); line-height: 0.88; text-transform: uppercase; margin-top: 6px; overflow-wrap: anywhere; }
+  .now-detail { font-size: 17px; margin-top: 14px; max-width: 46ch; }
+  .now-quip { color: var(--blush); font-style: italic; margin-top: 6px; max-width: 52ch; }
 
-  .status-bar{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;margin-bottom:2rem;animation:fadeInUp 0.8s ease-out 0.6s both}
-  .status-left{display:flex;align-items:center;gap:0.75rem}
-  .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,0.4)}50%{opacity:0.7;box-shadow:0 0 0 6px rgba(34,197,94,0)}}
-  .status-text,.status-right{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text-muted)}
-  .disclaimer{text-align:center;padding:2rem;border-top:1px solid var(--border);animation:fadeInUp 0.8s ease-out 0.7s both}
-  .disclaimer .steak-art{font-size:1.5rem;margin-bottom:0.5rem}
-  .disclaimer p{font-size:0.85rem;color:var(--text-muted);max-width:500px;margin:0 auto;line-height:1.6}
-  .disclaimer .fine-print{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-muted);opacity:0.6;margin-top:1rem}
-  .loading .price-current,.loading .change-badge,.loading .change-dollar{background:linear-gradient(90deg,var(--bg-card-hover) 25%,#3a3533 50%,var(--bg-card-hover) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:4px;color:transparent!important}
-  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-  .error-msg{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--red);text-align:center;padding:0.5rem;display:none}.error-msg.visible{display:block}
-  @keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  /* Race */
+  .race-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .race-head h2 { font-size: 26px; text-transform: uppercase; }
+  .race-moon { font-size: 30px; line-height: 1; margin-right: 59px; }   /* sits over the far end of the track */
+  .race-note { color: var(--smoke); font-size: 13px; margin-top: 4px; }
+  .lanes { margin-top: 12px; display: grid; gap: 12px; }
+  .lane { display: grid; grid-template-columns: 62px 1fr 66px; align-items: center; gap: 8px; }
+  .lane-name { font-family: var(--sign); font-stretch: 75%; font-weight: 700; font-size: 16px; color: var(--pc); }
+  .lane-track { position: relative; height: 34px; }
+  .lane-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 8px; margin-top: -4px; background: var(--iron-hi); border-radius: 4px; }
+  .lane-trail { position: absolute; left: 0; top: 50%; height: 8px; margin-top: -4px; width: 5%; background: var(--pc); border-radius: 4px; transition: width 1.2s ease-out; }
+  .lane-start { position: absolute; top: 5px; bottom: 5px; left: 5%; width: 2px; background: var(--bone); opacity: 0.55; transition: left 1.2s ease-out; }
+  .lane-rocket { position: absolute; top: 50%; left: 5%; font-size: 22px; line-height: 1; transform: translate(-50%, -50%) rotate(45deg); transition: left 1.2s ease-out; }
+  .lane-pct { font-weight: 700; font-size: 14px; text-align: right; white-space: nowrap; }
 
-  /* BENCHMARKS */
-  .benchmarks{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:2rem;animation:fadeInUp 0.8s ease-out 0.65s both}
-  .benchmarks-title{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem}
-  .bench-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0.75rem}
-  .bench-item{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0.8rem;background:var(--bg-card-hover);border-radius:10px;transition:background 0.2s}
-  .bench-item:hover{background:#33302e}
-  .bench-name{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text-dim)}
-  .bench-pct{font-family:'JetBrains Mono',monospace;font-size:0.8rem;font-weight:700}
-  .bench-pct.up{color:var(--green)}.bench-pct.down{color:var(--red)}.bench-pct.loading{color:var(--text-muted)}
+  /* Picks */
+  .cards { display: grid; gap: 14px; margin-top: 16px; }
+  .card { position: relative; background: var(--iron); border: 1px solid var(--seam); border-left: 5px solid var(--pc); border-radius: 18px; padding: 16px 16px 14px; }
+  .card.is-leader { border-color: var(--brass); border-left-color: var(--pc); }
+  .card-head { display: grid; grid-template-columns: 52px 1fr auto; grid-template-areas: "logo name rank" "logo sub sub"; column-gap: 12px; }
+  .card-who { display: contents; }
+  .card-who h3 { grid-area: name; align-self: end; }
+  .card-who p { grid-area: sub; align-self: start; }
+  .card-rank { grid-area: rank; align-self: end; padding-bottom: 3px; }
+  .card-logo { grid-area: logo; position: relative; width: 52px; height: 52px; border-radius: 12px; background: #0d0b0a; border: 1px solid var(--seam); display: grid; place-items: center; overflow: hidden; }
+  .card-logo span { font-family: var(--sign); font-stretch: 62%; font-weight: 900; font-size: 20px; color: var(--pc); }
+  .card-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 5px; background: #0d0b0a; }
+  .card-who h3 { font-size: 26px; text-transform: uppercase; }
+  .card-who p { color: var(--pc); font-size: 14px; margin-top: 2px; }
+  .card-rank { font-size: 13px; color: var(--ash); text-align: right; }
+  .card.is-leader .card-rank { color: var(--brass); }
+  .card-price { font-family: var(--sign); font-stretch: 75%; font-weight: 800; font-size: 40px; line-height: 1; margin-top: 16px; }
+  .card-move { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .badge { font-weight: 700; font-size: 16px; padding: 3px 10px; border-radius: 8px; background: var(--iron-hi); color: var(--ash); }
+  .badge.up { background: rgba(86, 209, 131, 0.14); color: var(--up); }
+  .badge.down { background: rgba(255, 111, 97, 0.14); color: var(--down); }
+  .card-chg { color: var(--ash); font-size: 15px; }
+  .card-start { color: var(--smoke); font-size: 14px; margin-top: 10px; }
+  .card-goal { font-size: 15px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--seam); min-height: 2.2em; }
+  .card-goal b { color: var(--brass); font-weight: 700; }
+  .card.is-leader .card-goal b { color: var(--up); }
+  .card-burn { display: block; width: 100%; text-align: left; margin-top: 12px; padding: 12px 12px 10px; background: var(--paper); color: var(--ink); border: 0; border-radius: 12px; cursor: pointer; }
+  .card-burn-label { display: block; font-family: var(--slip); font-size: 13px; color: var(--stamp); }
+  .card-burn-text { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
+  .card-burn-more { display: block; font-family: var(--slip); font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
+  .is-loading .card-price, .is-loading .badge { color: transparent; background: var(--iron-hi); border-radius: 8px; }
 
-  @media(max-width:768px){
-    .container{padding:1.5rem 1rem}
-    .header h1{font-size:2.25rem}
-    .header .subtitle{font-size:0.72rem;letter-spacing:0.08em}
-    .header .tagline{font-size:0.9rem}
-    .cards-grid{grid-template-columns:1fr}
-    .sidebet-cards{grid-template-columns:1fr}
-    .sidebet-section{padding:1.25rem}
-    .bench-grid{grid-template-columns:repeat(2,1fr)}
-    .status-bar{flex-direction:column;gap:0.5rem;text-align:center;padding:0.9rem 1rem}
-    .leader-banner{padding:1.25rem 1rem}
-    .sidebet-leader{padding:1.25rem 1rem}
-    .card{padding:1.25rem}
-    .price-current{font-size:1.6rem}
+  /* Status */
+  .error { color: var(--down); font-size: 14px; margin-top: 14px; }
+  .status { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; color: var(--smoke); font-size: 13px; margin-top: 14px; padding: 0 2px; }
+  .status-live { display: inline-flex; align-items: center; gap: 8px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--up); }
+  .status-dot.is-off { background: var(--down); }
+
+  /* The roast: a menu on butcher paper */
+  .menu { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 22px 16px 18px; margin-top: 28px; }
+  .menu h2 { font-stretch: 62%; font-weight: 900; font-size: clamp(54px, 16vw, 96px); line-height: 0.86; text-transform: uppercase; color: var(--stamp); }
+  .menu-sub { font-size: 16px; margin-top: 10px; color: var(--ink-soft); max-width: 52ch; }
+  .menu-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
+  .menu-tab { background: transparent; border: 1.5px solid var(--ink); border-radius: 10px; padding: 9px 4px 7px; font-family: var(--sign); font-stretch: 75%; font-weight: 700; font-size: 15px; cursor: pointer; color: var(--ink); }
+  .menu-tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .course { margin-top: 18px; border-top: 3px double var(--ink); padding-top: 14px; }
+  .course h3 { font-size: 28px; text-transform: uppercase; }
+  .course-note { font-family: var(--slip); font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+  .dishes { list-style: none; margin-top: 6px; }
+  .dish { padding: 14px 0 12px; border-bottom: 1px dashed var(--paper-line); }
+  .dish:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .dish-line { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+  .dish-burn { font-size: 17px; font-weight: 650; line-height: 1.32; }
+  .dish-stat { font-family: var(--sign); font-stretch: 68%; font-weight: 800; font-size: 19px; line-height: 1.15; color: var(--stamp); text-align: right; max-width: 96px; }
+  .dish-receipt { font-family: var(--slip); font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); margin-top: 6px; }
+  .menu-foot { font-family: var(--slip); font-size: 13px; color: var(--ink-soft); margin-top: 14px; padding-top: 12px; border-top: 3px double var(--ink); }
+
+  /* Last year's check */
+  .check { margin-top: 28px; display: grid; gap: 14px; }
+  .check-intro h2 { font-size: 26px; text-transform: uppercase; }
+  .check-intro p { color: var(--ash); margin-top: 6px; max-width: 52ch; }
+  .slip { position: relative; background: var(--paper); color: var(--ink); font-family: var(--slip); font-size: 15px; line-height: 1.45; padding: 20px 16px 18px; width: calc(100% - 14px); max-width: 380px; justify-self: center; transform: rotate(-1.2deg); margin-bottom: 10px; }
+  .slip::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; background: conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, transparent 0) 0 0 / 16px 8px repeat-x; }   /* the torn edge */
+  .slip-brand { text-align: center; font-weight: 700; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .slip-meta { text-align: center; color: var(--ink-soft); font-size: 14px; }
+  .slip hr { border: 0; border-top: 1.5px dashed var(--ink); margin: 10px 0; }
+  .slip-row { display: flex; align-items: baseline; gap: 6px; }
+  .slip-row i { flex: 1; border-bottom: 1.5px dotted var(--ink-soft); transform: translateY(-4px); }
+  .slip-row b { font-weight: 700; }
+  .slip-win { color: var(--stamp); }
+  .slip-note { color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+  .slip-bye { text-align: center; margin-top: 10px; font-weight: 700; }
+
+  /* Benchmarks */
+  .bench-sub { color: var(--ash); font-size: 14px; margin-top: 6px; }
+  .bench-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+  .bench-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 11px; background: var(--iron-hi); border-radius: 10px; font-size: 14px; }
+  .bench-name { color: var(--ash); }
+  .bench-pct { font-weight: 700; }
+
+  /* Footer */
+  .foot { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--seam); color: var(--ash); font-size: 15px; }
+  .foot p { max-width: 62ch; }
+  .foot p + p { margin-top: 10px; }
+  .foot strong { color: var(--bone); }
+  .foot-fine { color: var(--smoke); font-size: 13px; }
+
+  @media (min-width: 720px) {
+    .wrap { padding: 36px 28px 72px; }
+    .mast-title span { display: inline; }
+    .mast-title { font-size: clamp(120px, 15.5vw, 176px); }
+    .panel { padding: 22px 24px; }
+    .now { padding: 26px 28px 28px; }
+    .lane { grid-template-columns: 84px 1fr 80px; }
+    .lane-name { font-size: 18px; } .lane-pct { font-size: 16px; }
+    .race-moon { margin-right: 73px; }
+    .menu { padding: 30px 32px 24px; }
+    .menu-tabs { grid-template-columns: repeat(4, max-content); }
+    .menu-tab { padding: 9px 18px 7px; }
+    .dish-stat { max-width: 150px; font-size: 22px; }
+    .dish-burn { font-size: 18px; }
+    .check { grid-template-columns: 1fr 380px; align-items: center; gap: 36px; }
+    .bench-grid { grid-template-columns: repeat(4, 1fr); }
   }
-  @media(max-width:480px){
-    html,body{overflow-x:hidden;max-width:100%}
-    .container{padding:1.25rem 0.9rem}
-    .header h1{font-size:1.75rem}
-    .header .subtitle{font-size:0.62rem;letter-spacing:0.04em}
-    .header .tagline{font-size:0.82rem}
-    .card{padding:1.1rem}
-    .price-current{font-size:1.35rem}
-    .change-badge{font-size:0.85rem;padding:0.3rem 0.55rem}
-    .change-dollar{font-size:0.78rem}
-    .threshold{font-size:0.7rem}
-    .player-info .player-name{font-size:1.25rem}
-    .player-logo{width:44px;height:44px}
-    .rocket-name{width:58px;font-size:0.72rem}
-    .rocket-track{margin-right:3.5rem}
-    .rocket-pct{font-size:0.68rem;right:-58px}
-    .rocket-emoji{right:-18px;font-size:1.2rem}
-    .sidebet-race{padding:1rem}
-    .sidebet-title{font-size:1.3rem}
-    .bench-grid{grid-template-columns:repeat(2,1fr)}
-    .bench-name{font-size:0.68rem}
-    .bench-pct{font-size:0.72rem}
-    .leader-banner .leader-name,.sidebet-leader .leader-name{font-size:1.5rem}
-    .disclaimer{padding:1.5rem 0.9rem}
+  @media (min-width: 900px) {
+    .cards { grid-template-columns: repeat(3, 1fr); }
   }
-
-  /* SIDE BET */
-  .sidebet-section{background:var(--bg-card);border:1px solid #3b2a6e;border-radius:16px;padding:1.75rem;margin-bottom:2rem;position:relative;overflow:hidden;animation:fadeInUp 0.8s ease-out 0.75s both}
-  .sidebet-section::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7c3aed,#a855f7,#7c3aed)}
-  .sidebet-eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:#a78bfa;margin-bottom:0.35rem}
-  .sidebet-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;margin-bottom:0.2rem;background:linear-gradient(135deg,#c4b5fd,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  .sidebet-desc{font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem;font-style:italic}
-  .sidebet-race{background:rgba(124,58,237,0.07);border:1px solid #3b2a6e;border-radius:12px;padding:1.25rem 1.25rem 1.25rem 1.25rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
-  .sidebet-race .moon-label{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);font-size:2.2rem;opacity:0.6}
-  .sidebet-leader{background:linear-gradient(135deg,#3b1f6e,#2e1065);border:1px solid #7c3aed;border-radius:16px;padding:1.25rem 2rem;text-align:center;margin-bottom:1.25rem;position:relative;overflow:hidden}
-  .sidebet-leader::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.015) 10px,rgba(255,255,255,0.015) 20px)}
-  .sidebet-leader .leader-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:#c4b5fd;margin-top:0.25rem}
-  .sidebet-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <div class="header-icon">🥩</div>
-    <h1>Steak Stakes</h1>
-    <div class="subtitle">Winner Eats Free — Losers Pay Up</div>
-    <div class="tagline">Three friends. Three tickers. One glorious free steak.</div>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="mast-top">
+      <span class="mast-steak" aria-hidden="true">🥩</span>
+      <span class="mast-stamp">Season two <b>2027</b></span>
+    </div>
+    <h1 class="mast-title"><span>Steak</span> <span>Stakes</span></h1>
+    <p class="mast-sub">Winner eats free. Losers pay up.</p>
+    <p class="mast-tag">Three friends. Three tickers. One glorious free steak.</p>
+    <p class="mast-stakes"><b>$500 per person</b> on the line. No side bets, for now.</p>
+  </header>
+
+  <section class="season" aria-label="How far into the bet we are">
+    <div class="season-row"><span id="seasonDay">Day 1 of 365</span><span id="seasonLeft">364 days left</span></div>
+    <div class="season-track"><div class="season-fill" id="seasonFill"></div></div>
+  </section>
+
+  <section class="now" aria-live="polite">
+    <p class="now-kicker" id="nowKicker">Checking the grill</p>
+    <h2 class="now-headline" id="nowHeadline">One sec</h2>
+    <p class="now-detail" id="nowDetail">Fetching live prices for MU, MSTR and ASTS.</p>
+    <p class="now-quip" id="nowQuip"></p>
+  </section>
+
+  <section class="panel race" aria-label="Race to the moon">
+    <div class="race-head"><h2>Race to the moon</h2><span class="race-moon" aria-hidden="true">🌕</span></div>
+    <p class="race-note" id="raceNote">The white line is the starting price. Get ahead of it and head for the moon.</p>
+    <div class="lanes" id="lanes"></div>
+  </section>
+
+  <section class="cards" id="cards" aria-label="The three picks"></section>
+
+  <p class="error" id="errorMsg" hidden>Having trouble fetching prices. Trying again shortly.</p>
+  <div class="status">
+    <span class="status-live"><span class="status-dot" id="statusDot" aria-hidden="true"></span><span id="statusText">Fetching the latest prices</span></span>
+    <span id="nextUpdate">Prices refresh every minute</span>
   </div>
 
-  <!-- ROCKET RACE -->
-  <div class="rocket-race">
-    <div class="race-title">🏁 Race to the Moon</div>
-    <div class="moon-label">🌕</div>
-    <div class="rocket-lane" id="lane-ryan">
-      <div class="rocket-name">Ryan</div>
-      <div class="rocket-track"><div class="rocket-fill" id="rocketFill-ryan" data-player="ryan" style="width:2%"><span class="rocket-emoji">🚀</span></div><span class="rocket-pct" id="rocketPct-ryan">—</span></div>
+  <section class="menu" id="roast" aria-label="The roast">
+    <h2>The Roast</h2>
+    <p class="menu-sub">Served well done. Every burn is about a ticker, and every one comes with a receipt.</p>
+    <div class="menu-tabs" role="tablist" aria-label="Pick a course">
+      <button class="menu-tab" role="tab" type="button" data-course="MU" aria-controls="course">MU</button>
+      <button class="menu-tab" role="tab" type="button" data-course="MSTR" aria-controls="course">MSTR</button>
+      <button class="menu-tab" role="tab" type="button" data-course="ASTS" aria-controls="course">ASTS</button>
+      <button class="menu-tab" role="tab" type="button" data-course="HOUSE" aria-controls="course">House</button>
     </div>
-    <div class="rocket-lane" id="lane-hunting">
-      <div class="rocket-name">Hunting</div>
-      <div class="rocket-track"><div class="rocket-fill" id="rocketFill-hunting" data-player="hunting" style="width:2%"><span class="rocket-emoji">🚀</span></div><span class="rocket-pct" id="rocketPct-hunting">—</span></div>
+    <div class="course" id="course" role="tabpanel">
+      <h3 id="courseTitle"></h3>
+      <p class="course-note" id="courseNote"></p>
+      <ul class="dishes" id="dishes"></ul>
     </div>
-    <div class="rocket-lane" id="lane-jay">
-      <div class="rocket-name">Jay</div>
-      <div class="rocket-track"><div class="rocket-fill" id="rocketFill-jay" data-player="jay" style="width:2%"><span class="rocket-emoji">🚀</span></div><span class="rocket-pct" id="rocketPct-jay">—</span></div>
-    </div>
-  </div>
+    <p class="menu-foot">Receipts come from company filings, press releases and market data through Dec 31, 2026.</p>
+  </section>
 
-  <div class="leader-banner" id="leaderBanner">
-    <div class="crown">👑</div>
-    <div class="leader-label">Currently Closest to a Free Steak</div>
-    <div class="leader-name" id="leaderName">Loading...</div>
-    <div class="leader-gain" id="leaderGain"></div>
-    <div class="leader-lead" id="leaderLead"></div>
-    <div class="leader-quip" id="leaderQuip"></div>
-  </div>
-
-  <div class="cards-grid">
-    <div class="card loading" data-player="ryan" id="card-ryan">
-      <div class="card-accent"></div>
-      <div class="card-header"><div class="player-info"><div class="player-name">Ryan</div><div class="ticker">ASTS · AST SpaceMobile</div></div><div class="player-logo"><img src="asts_logo.png" alt="ASTS"></div></div>
-      <div class="price-current" id="price-ryan">$--</div>
-      <div class="price-start">Started at $72.63</div>
-      <div class="change-row"><div class="change-badge" id="pct-ryan">--%</div><div class="change-dollar" id="dollar-ryan">$--</div></div>
-      <div class="threshold" id="threshold-ryan"></div>
-      <div class="rank-badge" id="rank-ryan"></div>
+  <section class="check" aria-label="Last year's result">
+    <div class="check-intro">
+      <h2>Last year's check</h2>
+      <p>Season one ended at the closing bell on Dec 31, 2026. Nobody made money. Hunting lost the least, so Jay and Ryan picked up the tab.</p>
     </div>
-    <div class="card loading" data-player="hunting" id="card-hunting">
-      <div class="card-accent"></div>
-      <div class="card-header"><div class="player-info"><div class="player-name">Hunting</div><div class="ticker">BTC · Bitcoin</div></div><div class="player-logo"><img src="btc_logo.png" alt="BTC"></div></div>
-      <div class="price-current" id="price-hunting">$--</div>
-      <div class="price-start">Started at $87,497</div>
-      <div class="change-row"><div class="change-badge" id="pct-hunting">--%</div><div class="change-dollar" id="dollar-hunting">$--</div></div>
-      <div class="threshold" id="threshold-hunting"></div>
-      <div class="rank-badge" id="rank-hunting"></div>
+    <div class="slip">
+      <p class="slip-brand">Steak Stakes</p>
+      <p class="slip-meta">2026 season, final check</p>
+      <hr>
+      <div class="slip-row slip-win"><span>1 Bitcoin, Hunting</span><i></i><b>−43.7%</b></div>
+      <div class="slip-row"><span>1 Strategy, Jay</span><i></i><b>−57.8%</b></div>
+      <div class="slip-row"><span>1 AST SpaceMobile, Ryan</span><i></i><b>−65.8%</b></div>
+      <hr>
+      <div class="slip-row"><span>Winner</span><i></i><b>Hunting</b></div>
+      <div class="slip-row"><span>Winning margin</span><i></i><b>14.1 pts</b></div>
+      <div class="slip-row"><span>S&amp;P 500 (SPY)</span><i></i><b>+6.1%</b></div>
+      <hr>
+      <div class="slip-row"><span>Dinner paid by</span><i></i><b>Jay + Ryan</b></div>
+      <div class="slip-row"><span>Gratuity</span><i></i><b>not included</b></div>
+      <hr>
+      <p class="slip-note">Stocks at the Dec 31, 2026 close. Bitcoin at that same 4 PM Eastern bell, about $49,270.</p>
+      <p class="slip-bye">Smallest loss wins. Come again.</p>
     </div>
-    <div class="card loading" data-player="jay" id="card-jay">
-      <div class="card-accent"></div>
-      <div class="card-header"><div class="player-info"><div class="player-name">Jay</div><div class="ticker">MSTR · Strategy</div></div><div class="player-logo"><img src="mstr_logo.png" alt="MSTR"></div></div>
-      <div class="price-current" id="price-jay">$--</div>
-      <div class="price-start">Started at $151.95</div>
-      <div class="change-row"><div class="change-badge" id="pct-jay">--%</div><div class="change-dollar" id="dollar-jay">$--</div></div>
-      <div class="threshold" id="threshold-jay"></div>
-      <div class="rank-badge" id="rank-jay"></div>
-    </div>
-  </div>
+  </section>
 
-  <div class="error-msg" id="errorMsg">⚠ Having trouble fetching prices. Will retry shortly.</div>
-  <div class="status-bar"><div class="status-left"><div class="pulse-dot"></div><div class="status-text" id="statusText">Fetching latest prices...</div></div><div class="status-right" id="nextUpdate">Updates every minute</div></div>
-
-  <!-- BENCHMARKS -->
-  <div class="benchmarks">
-    <div class="benchmarks-title">📊 How the rest of the market is doing</div>
+  <section class="panel bench" aria-label="The rest of the market">
+    <h2>The rest of the market</h2>
+    <p class="bench-sub" id="benchSub">Change since the Dec 31, 2026 close.</p>
     <div class="bench-grid" id="benchGrid"></div>
-  </div>
+  </section>
 
-  <!-- SIDE BET -->
-  <div class="sidebet-section">
-    <div class="sidebet-eyebrow">⚔️ Side Bet</div>
-    <div class="sidebet-title">Hunting vs Ryan — Round 2</div>
-    <div class="sidebet-desc">BTC vs ASTS · Head to head, new starting prices. Winner takes $100.</div>
-
-    <div class="sidebet-race" id="sbRaceContainer">
-      <div class="race-title">🏁 Side Bet Race</div>
-      <div class="moon-label">🌕</div>
-      <div class="rocket-lane" id="sb-lane-hunting">
-        <div class="rocket-name" style="color:var(--btc-color)">Hunting</div>
-        <div class="rocket-track"><div class="rocket-fill" id="sbRocketFill-hunting" data-player="hunting" style="width:2%"><span class="rocket-emoji">🚀</span></div><span class="rocket-pct" id="sbRocketPct-hunting">—</span></div>
-      </div>
-      <div class="rocket-lane" id="sb-lane-ryan">
-        <div class="rocket-name" style="color:var(--asts-color)">Ryan</div>
-        <div class="rocket-track"><div class="rocket-fill" id="sbRocketFill-ryan" data-player="ryan" style="width:2%"><span class="rocket-emoji">🚀</span></div><span class="rocket-pct" id="sbRocketPct-ryan">—</span></div>
-      </div>
-    </div>
-
-    <div class="sidebet-leader" id="sbLeaderBanner">
-      <div class="crown">⚔️</div>
-      <div class="leader-label">Side Bet Leader</div>
-      <div class="leader-name" id="sbLeaderName">Loading...</div>
-      <div class="leader-gain" id="sbLeaderGain"></div>
-      <div class="leader-lead" id="sbLeaderLead"></div>
-      <div class="leader-quip" id="sbLeaderQuip"></div>
-    </div>
-
-    <div class="sidebet-cards">
-      <div class="card loading" data-player="hunting" id="sb-card-hunting">
-        <div class="card-accent"></div>
-        <div class="card-header"><div class="player-info"><div class="player-name">Hunting</div><div class="ticker">BTC · Bitcoin</div></div><div class="player-logo"><img src="btc_logo.png" alt="BTC"></div></div>
-        <div class="price-current" id="sb-price-hunting">$--</div>
-        <div class="price-start">Started at $92,000</div>
-        <div class="change-row"><div class="change-badge" id="sb-pct-hunting">--%</div><div class="change-dollar" id="sb-dollar-hunting">$--</div></div>
-        <div class="threshold" id="sb-threshold-hunting"></div>
-        <div class="rank-badge" id="sb-rank-hunting"></div>
-      </div>
-      <div class="card loading" data-player="ryan" id="sb-card-ryan">
-        <div class="card-accent"></div>
-        <div class="card-header"><div class="player-info"><div class="player-name">Ryan</div><div class="ticker">ASTS · AST SpaceMobile</div></div><div class="player-logo"><img src="asts_logo.png" alt="ASTS"></div></div>
-        <div class="price-current" id="sb-price-ryan">$--</div>
-        <div class="price-start">Started at $116.00</div>
-        <div class="change-row"><div class="change-badge" id="sb-pct-ryan">--%</div><div class="change-dollar" id="sb-dollar-ryan">$--</div></div>
-        <div class="threshold" id="sb-threshold-ryan"></div>
-        <div class="rank-badge" id="sb-rank-ryan"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="disclaimer"><div class="steak-art">🥩🔥🥩</div><p>The bet is simple: whoever's pick gains the most <strong>(by percent)</strong> wins a steak dinner on the other two. No excuses. No double-or-nothing. Just beef.</p><div class="fine-print">* Side of mashed potatoes not included in the bet terms. That's on you.</div></div>
+  <footer class="foot">
+    <p><strong>The bet:</strong> whoever's pick gains the most, by percent, between the closing bell on Dec 31, 2026 and the closing bell on Dec 31, 2027 wins. The stakes are $500 per person. No side bets, for now. No excuses. No double or nothing. Just beef.</p>
+    <p class="foot-fine">Sides are on you. The jokes are aimed at tickers and the receipts are real. None of this is financial advice, which should be obvious from last year.</p>
+  </footer>
 </div>
 
 <script>
+// ── The 2027 bet. Start prices are the closing prices of Dec 31, 2026. ──
 const PLAYERS = {
-  ryan:    { name:'Ryan',    ticker:'ASTS', startPrice:72.63,   isCrypto:false },
-  hunting: { name:'Hunting', ticker:'BTC',  startPrice:87497,   isCrypto:true  },
-  jay:     { name:'Jay',     ticker:'MSTR', startPrice:151.95,  isCrypto:false },
+  hunting: { name: "Hunting", ticker: "MU",   company: "Micron",          start: 680.03, logo: "mu_logo.png",   color: "var(--mu)" },
+  jay:     { name: "Jay",     ticker: "MSTR", company: "Strategy",        start: 64.10,  logo: "mstr_logo.png", color: "var(--mstr)" },
+  ryan:    { name: "Ryan",    ticker: "ASTS", company: "AST SpaceMobile", start: 24.83,  logo: "asts_logo.png", color: "var(--asts)" },
 };
-const QUIPS_WIN=["is picking out their steak knife 🍽️","can already taste the wagyu 🤤","is sending the menu to the group chat 📱","wants it medium-rare, thanks 🥩","is browsing steakhouse reviews 📖","is already booking a table 📅"];
-const QUIPS_CLOSE=["— but don't start drooling yet, it's tight!","— barely! This race is hotter than the grill 🔥","— a lead thinner than a carpaccio slice"];
+const SEASON_OPEN = Date.UTC(2027, 0, 4, 14, 30);   // first trade: Mon Jan 4, 2027 at 9:30 AM Eastern
+const SEASON_END  = Date.UTC(2027, 11, 31, 21, 0);  // last bell: Fri Dec 31, 2027 at 4:00 PM Eastern
 
-// ── Finnhub free API (get your key at https://finnhub.io — free, takes 30 sec) ──
+// ── The roast. b: the burn, r: the receipt, s: the number on the menu. Every line is about the ticker, and every receipt is a real event. ──
+const ROAST = {
+  MU: { title: "Micron", note: "MU, Hunting's pick", items: [
+    { b: "Posted the best quarter in company history on Dec 17. It has not had a green day since.", r: "Nine straight losing sessions to close 2026, its longest streak since November 2015. This is the stock Hunting picked.", s: "9 red days" },
+    { b: "Up 138% in 2026 and still 46% off its June high. Hunting looked at a stock that already did the fun part and said, I’ll take it from here.", r: "$285.41 to open the year, $1,255 at the June 25 peak, $680.03 at the Dec 31 close.", s: "−46% off peak" },
+    { b: "In fiscal 2023 it sold chips for less than they cost to make. That is not a business, that is a charity with a cleanroom.", r: "Fiscal 2023: gross margin of −9.1% and a $5.8 billion loss for the year.", s: "−$5.8B" },
+    { b: "Memory is the only industry where record profits are the sell signal.", r: "Drawdowns of 73%, 55%, 43%, 51% and 36% in the ten years before this one, then 56% between June and November 2026.", s: "6 crashes" },
+    { b: "Axed its Crucial consumer brand in the middle of a RAM shortage to chase AI data centers. Left its oldest fans on read, which is bold for a memory company.", r: "Announced Dec 3, 2025, with consumer shipments set to stop in February 2026.", s: "RIP Crucial" },
+    { b: "Was in the DRAM price-fixing cartel, called the feds first, took the amnesty and watched its rivals eat $730 million in fines. Still the best trade on this page.", r: "Justice Department case, 2002 to 2006. Samsung, Hynix, Infineon and Elpida paid. Micron admitted its role and was not fined.", s: "$0 fine" },
+    { b: "China banned its chips from critical infrastructure in 2023. Jay and Ryan are weighing similar sanctions at the steakhouse.", r: "Cyberspace Administration of China ruling, May 2023.", s: "Banned" },
+    { b: "Hunting won last year with Bitcoin, then swapped it for a chip stock on a nine day losing streak. Champions adjust. Allegedly.", r: "2026 final: Bitcoin down 43.7%, good for first place.", s: "Ex: BTC" },
+  ] },
+  MSTR: { title: "Strategy", note: "MSTR, Jay's pick", items: [
+    { b: "Lost 57.8% last year and Jay ran it back with the same ticker. That is not conviction. That is a hostage video.", r: "$151.95 at the Dec 31, 2025 close. $64.10 a year later.", s: "−57.8%" },
+    { b: "Bitcoin fell 44% in 2026. Strategy is bitcoin in a suit, and it fell 58%. Jay paid extra to lose more.", r: "Bitcoin about −43.7% for the year, MSTR −57.8%.", s: "14 pts worse" },
+    { b: "Dropped the Micro from its name in 2025. The market put it back on the share price in 2026.", r: "Rebranded from MicroStrategy to Strategy in February 2025.", s: "$64.10" },
+    { b: "Owns 855,000 bitcoin bought at an average of $75,340. Bitcoin ended the year near $49,300. That is not a treasury, it is a submarine.", r: "About $22 billion under water at the year-end price. Holdings per its Dec 28, 2026 filing.", s: "−$22B" },
+    { b: "Sold $13.6 billion of new stock in 2026 at about $125 a share. It closed the year at $64.10. The house always wins, and the house is whoever sold Jay the shares.", r: "108.8 million new shares in the first nine months of 2026.", s: "$125 to $64" },
+    { b: "Put out a press release bragging about being America’s biggest stock issuer two years running. Most companies hide the dilution. This one framed it.", r: "Q4 2025 earnings release, Feb 5, 2026: $25.3 billion raised in 2025.", s: "#1 diluter" },
+    { b: "Promised in July 2025 not to sell stock below 2.5 times the value of its bitcoin. The promise lasted two weeks.", r: "Guidance given in late July 2025 and loosened in August 2025.", s: "14 days" },
+    { b: "The whole pitch was buy bitcoin and never sell. In 2026 it sold bitcoin to cover dividends on its preferred stock. Diamond hands, some conditions apply.", r: "First reported sale in late May 2026, with more after that, per its SEC filings.", s: "Sold" },
+    { b: "On March 20, 2000 it restated its revenue and the stock fell 62% in one day. By house standards, 2026 was orderly.", r: "The day it said two years of reported profits would be restated.", s: "−62% in a day" },
+    { b: "Closed out 2026 by selling $300 million of stock and buying zero bitcoin with it. Even Strategy needed a break from Strategy.", r: "Week of Dec 21, 2026, its first week without a purchase since October. $242.6 million went to buying back its own preferred shares.", s: "0 BTC" },
+  ] },
+  ASTS: { title: "AST SpaceMobile", note: "ASTS, Ryan's pick", items: [
+    { b: "Finished dead last in 2026, down 65.8%, and Ryan kept the same stock. We would call to check on him, but the satellites are not up yet.", r: "$72.63 at the Dec 31, 2025 close. $24.83 a year later.", s: "−65.8%" },
+    { b: "The goal was 45 to 60 satellites in orbit by the end of 2026. Then about 45. Then early 2027. The deadline has traveled farther than the fleet.", r: "Target set in the 2025 annual report, trimmed in May 2026 and pushed to early 2027 that July.", s: "Early 2027" },
+    { b: "A rocket dropped BlueBird 7 in the wrong orbit and it had to be burned up on purpose. $125.9 million of satellite, cooked harder than anything on this menu.", r: "Blue Origin New Glenn launch, April 19, 2026. The satellite was de-orbited.", s: "−$125.9M" },
+    { b: "Announced the delay in the same filing where it asked investors for a billion dollars. That is not an update, that is a ransom note.", r: "July 2026: $1 billion convertible note offering, later upsized to $1.15 billion.", s: "$1.15B" },
+    { b: "Its test satellite became one of the brightest things in the night sky and astronomers complained. So far the only thing reliably delivered from orbit is light pollution.", r: "BlueWalker 3, launched September 2022 with a 64 square meter antenna.", s: "Too bright" },
+    { b: "A company selling cell service from space missed Wall Street’s revenue number by 60%. Can you hear me now? No.", r: "Q1 2026 revenue of $14.7 million against $36.6 million expected. Six straight earnings misses by Q2.", s: "6 misses" },
+    { b: "Barclays upgraded the stock in November and cut its price target in half in the same note. Even the good news was down 50%.", r: "Nov 30, 2026: Underweight to Equal Weight, target $60 to $30.", s: "$60 to $30" },
+    { b: "Ryan’s rocket did reach the moon in May. It just did not stick the landing.", r: "Intraday high of $133.86 on May 28, 2026. Year-end close of $24.83.", s: "−81% off peak" },
+    { b: "Share count up 17% in nine months. Ryan owns a smaller slice of a smaller pie and still expects a steak.", r: "Shares outstanding, Dec 31, 2025 to Sept 30, 2026.", s: "+17% shares" },
+  ] },
+  HOUSE: { title: "House specials", note: "For the whole table", items: [
+    { b: "2026 final: three picks, three losses. Hunting took the steak by only losing 44%.", r: "Bitcoin −43.7%, MSTR −57.8%, ASTS −65.8%.", s: "0 for 3" },
+    { b: "A savings account would have swept the podium.", r: "Anything better than −43.7% wins the 2026 bet outright.", s: "0% wins" },
+    { b: "The S&P 500 gained 6% last year. Our panel of experts averaged minus 56.", r: "SPY went from $681.92 to $723.41. The three picks averaged −55.8%.", s: "+6% vs −56%" },
+    { b: "Two of the three lost more than half their money and changed nothing for 2027. They are the control group.", r: "Jay kept MSTR. Ryan kept ASTS.", s: "Same picks" },
+    { b: "The stakes went up to $500 per person this year. That number was set by three people who went a combined 0 for 3.", r: "2026: every pick finished down more than 43%.", s: "$500 each" },
+    { b: "The only one guaranteed to come out ahead in this bet is the steakhouse.", r: "True every year.", s: "Undefeated" },
+  ] },
+};
+
+// Headline lines. %s is a name.
+const LINES_WIN  = ["%s is picking out a steak knife.", "%s can already taste the wagyu.", "%s is sending the menu to the group chat.", "%s wants it medium rare, thanks.", "%s is already booking the table."];
+const LINES_LAST = ["%s is cooked.", "%s is reading the sides menu for budget options.", "%s would like to discuss double or nothing. Denied.", "%s is checking whether a steak bet is legally binding."];
+const LINES_CLOSE = ["A lead thinner than a carpaccio slice.", "Nobody order yet. This one is hotter than the grill.", "Barely. Do not start drooling."];
+const RANKS = ["1st, cooking", "2nd, simmering", "3rd, cooked"];
+
+// ── Finnhub free API (free key from https://finnhub.io) ──
 const FINNHUB_KEY = 'd6mv541r01qir35iji50d6mv541r01qir35iji5g';
 
 async function fetchStockPrice(ticker) {
@@ -300,258 +349,219 @@ async function fetchStockPrice(ticker) {
     const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${ticker}&token=${FINNHUB_KEY}`);
     const d = await r.json();
     if (d && d.c && d.c > 0) return d.c; // "c" = current price
-  } catch(e) { console.warn('Finnhub error for', ticker, e); }
+  } catch (e) { console.warn("Finnhub error for", ticker, e); }
   return null;
 }
-
-async function fetchBTCPrice() {
-  // Try CoinGecko first, then Coinbase
+async function fetchCryptoPrice(coinId, pair) {
   try {
-    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd');
+    const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${coinId}&vs_currencies=usd`);
     const d = await r.json();
-    if (d?.bitcoin?.usd) return d.bitcoin.usd;
-  } catch(e) {}
+    if (d?.[coinId]?.usd) return d[coinId].usd;
+  } catch (e) {}
   try {
-    const r = await fetch('https://api.coinbase.com/v2/prices/BTC-USD/spot');
+    const r = await fetch(`https://api.coinbase.com/v2/prices/${pair}/spot`);
     const d = await r.json();
     if (d?.data?.amount) return parseFloat(d.data.amount);
-  } catch(e) {}
+  } catch (e) {}
   return null;
 }
 
-async function fetchAll() {
-  const [a, b, m] = await Promise.all([
-    fetchStockPrice('ASTS'),
-    fetchBTCPrice(),
-    fetchStockPrice('MSTR')
-  ]);
-  return { ryan: a, hunting: b, jay: m };
+const $ = id => document.getElementById(id);
+const usd = v => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usdSigned = v => (v > 0.004 ? "+" : v < -0.004 ? "−" : "") + usd(Math.abs(v));
+const pct = (v, d = 2) => (v > 0.0049 ? "+" : v < -0.0049 ? "−" : "") + Math.abs(v).toFixed(d) + "%";
+const tone = v => (v > 0.0049 ? "up" : v < -0.0049 ? "down" : "flat");
+const pick = list => list[Math.floor(Math.random() * list.length)];
+
+// ── Build the lanes and the cards from PLAYERS ──
+function renderShell() {
+  $("lanes").innerHTML = Object.entries(PLAYERS).map(([k, p]) => `
+    <div class="lane" id="lane-${k}" style="--pc:${p.color}">
+      <span class="lane-name">${p.name}</span>
+      <div class="lane-track"><i class="lane-trail" id="trail-${k}"></i><i class="lane-start"></i><span class="lane-rocket" id="rocket-${k}" aria-hidden="true">🚀</span></div>
+      <span class="lane-pct flat" id="lanePct-${k}">...</span>
+    </div>`).join("");
+  $("cards").innerHTML = Object.entries(PLAYERS).map(([k, p]) => `
+    <article class="card is-loading" id="card-${k}" style="--pc:${p.color}">
+      <header class="card-head">
+        <div class="card-logo"><span>${p.ticker}</span><img src="${p.logo}" alt="" onerror="this.remove()"></div>
+        <div class="card-who"><h3>${p.name}</h3><p>${p.ticker}, ${p.company}</p></div>
+        <p class="card-rank" id="rank-${k}"></p>
+      </header>
+      <p class="card-price" id="price-${k}">$000.00</p>
+      <p class="card-move"><span class="badge" id="pct-${k}">0.00%</span><span class="card-chg" id="chg-${k}"></span></p>
+      <p class="card-start">Started at ${usd(p.start)}, the Dec 31 close</p>
+      <p class="card-goal" id="goal-${k}"></p>
+      <button class="card-burn" type="button" id="burn-${k}" aria-label="Scouting report on ${p.ticker}. Tap for another.">
+        <span class="card-burn-label">Scouting report</span>
+        <span class="card-burn-text" id="burnText-${k}"></span>
+        <span class="card-burn-more">Tap for another</span>
+      </button>
+    </article>`).join("");
+  for (const [k, p] of Object.entries(PLAYERS)) { nextBurn(k); $("burn-" + k).addEventListener("click", () => nextBurn(k)); }
+}
+const burnAt = {};
+function nextBurn(k) {
+  const items = ROAST[PLAYERS[k].ticker].items;
+  burnAt[k] = burnAt[k] == null ? Math.floor(Math.random() * items.length) : (burnAt[k] + 1) % items.length;
+  $("burnText-" + k).textContent = items[burnAt[k]].b;
 }
 
-function fmt(v,c){if(v==null)return'$--';if(c)return'$'+v.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});return'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function fmtD(v,c){const s=v>=0?'+':'';if(c)return s+'$'+v.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});return s+'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function fmtP(v){return(v>=0?'+':'')+v.toFixed(2)+'%';}
-function rq(a){return a[Math.floor(Math.random()*a.length)];}
-
-function updateUI(prices){
-  const res=[];
-  for(const[k,p]of Object.entries(PLAYERS)){
-    const cur=prices[k];const card=document.getElementById(`card-${k}`);
-    if(cur==null)continue;
-    card.classList.remove('loading');
-    const dc=cur-p.startPrice;const pc=((cur-p.startPrice)/p.startPrice)*100;
-    res.push({key:k,name:p.name,pctChange:pc,dollarChange:dc,current:cur});
-    document.getElementById(`price-${k}`).textContent=fmt(cur,p.isCrypto);
-    const pe=document.getElementById(`pct-${k}`);pe.textContent=fmtP(pc);pe.className='change-badge '+(pc>=0?'positive':'negative');
-    document.getElementById(`dollar-${k}`).textContent=fmtD(dc,p.isCrypto);
-  }
-  if(!res.length)return;
-  res.sort((a,b)=>b.pctChange-a.pctChange);
-
-  // Rocket race
-  const maxP=Math.max(...res.map(r=>Math.abs(r.pctChange)),0.1);
-  const rc=document.querySelector('.rocket-race');
-  res.forEach((r,i)=>{
-    const w=Math.max(3,(Math.max(r.pctChange,0)/maxP)*75);
-    document.getElementById(`rocketFill-${r.key}`).style.width=w+'%';
-    const rp=document.getElementById(`rocketPct-${r.key}`);
-    rp.textContent=fmtP(r.pctChange);rp.style.color=r.pctChange>=0?'var(--green)':'var(--red)';
-    // Reorder lanes: first on top
-    const lane=document.getElementById(`lane-${r.key}`);
-    rc.appendChild(lane);
-  });
-
-  const rl=['1st Place 🥇','2nd Place 🥈','3rd Place 🥉'];
-  res.forEach((r,i)=>{const c=document.getElementById(`card-${r.key}`);document.getElementById(`rank-${r.key}`).textContent=rl[i];c.classList.toggle('leading',i===0);});
-
-  // ── Threshold calculations ──
-  // For 1st place: what price can they drop to before 2nd passes them
-  // For 2nd/3rd: what price they need to hit to take 1st
-  const leader = res[0];
-  const second = res[1];
-  const leaderPct = leader.pctChange;
-  const secondPct = second.pctChange;
-
-  res.forEach((r, i) => {
-    const el = document.getElementById(`threshold-${r.key}`);
-    const p = PLAYERS[r.key];
-    const ticker = p.ticker;
-
-    if (i === 0) {
-      // 1st place: price they can drop to before 2nd takes over
-      // Need: (dropPrice - start) / start = secondPct / 100
-      // dropPrice = start * (1 + secondPct / 100)
-      const dropPrice = p.startPrice * (1 + secondPct / 100);
-      el.className = 'threshold leading-threshold';
-      el.innerHTML = `🛡️ Can drop to <span class="target-price">${fmt(dropPrice, p.isCrypto)}</span> before losing the lead`;
-    } else {
-      // 2nd/3rd: price they need to take 1st
-      // Need: (needPrice - start) / start = leaderPct / 100
-      // needPrice = start * (1 + leaderPct / 100)
-      const needPrice = p.startPrice * (1 + leaderPct / 100);
-      el.className = 'threshold';
-      el.innerHTML = `🎯 ${ticker} needs to hit <span class="target-price">${fmt(needPrice, p.isCrypto)}</span> to take the lead`;
-    }
-  });
-
-  const gap=Math.abs(leader.pctChange-second.pctChange);
-  document.getElementById('leaderName').textContent=leader.name;
-  const ge=document.getElementById('leaderGain');ge.textContent=fmtP(leader.pctChange);ge.style.color=leader.pctChange>=0?'var(--green)':'var(--red)';
-  document.getElementById('leaderLead').textContent='Leading by +'+gap.toFixed(2)+'%';
-  document.getElementById('leaderQuip').textContent=gap<1?leader.name+' leads '+rq(QUIPS_CLOSE):leader.name+' '+rq(QUIPS_WIN);
-  document.getElementById('errorMsg').classList.remove('visible');
+// ── The season clock ──
+function renderSeason() {
+  const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()), left = Math.round((Date.UTC(2027, 11, 31) - today) / 86400000);
+  if (left < 0) { $("seasonDay").textContent = "The 2027 bet is over"; $("seasonLeft").textContent = "Final"; $("seasonFill").style.width = "100%"; return; }
+  const day = Math.min(365, Math.max(1, 365 - left));
+  $("seasonDay").textContent = left > 364 ? "Starts Jan 1" : "Day " + day + " of 365";
+  $("seasonLeft").textContent = left === 0 ? "Last day" : left + (left === 1 ? " day left" : " days left");
+  $("seasonFill").style.width = (day / 365 * 100).toFixed(2) + "%";
 }
 
-// ═══ SIDE BET ═══
-const SIDEBET_PLAYERS = {
-  hunting: { name:'Hunting', ticker:'BTC',  startPrice:92000, isCrypto:true  },
-  ryan:    { name:'Ryan',    ticker:'ASTS', startPrice:116,   isCrypto:false },
-};
-
-function updateSideBet(prices) {
-  const res = [];
-  for (const [k, p] of Object.entries(SIDEBET_PLAYERS)) {
-    const cur = prices[k];
-    const card = document.getElementById(`sb-card-${k}`);
-    if (cur == null) continue;
-    card.classList.remove('loading');
-    const dc = cur - p.startPrice;
-    const pc = ((cur - p.startPrice) / p.startPrice) * 100;
-    res.push({ key:k, name:p.name, pctChange:pc, dollarChange:dc, current:cur });
-    document.getElementById(`sb-price-${k}`).textContent = fmt(cur, p.isCrypto);
-    const pe = document.getElementById(`sb-pct-${k}`);
-    pe.textContent = fmtP(pc); pe.className = 'change-badge ' + (pc >= 0 ? 'positive' : 'negative');
-    document.getElementById(`sb-dollar-${k}`).textContent = fmtD(dc, p.isCrypto);
-  }
+// ── Standings ──
+let standings = [], spyPct = null, courseChosen = false;
+function rank(prices) {
+  return Object.entries(PLAYERS).filter(([k]) => prices[k] != null).map(([k, p]) => ({ key: k, ...p, price: prices[k], chg: prices[k] - p.start, pct: (prices[k] / p.start - 1) * 100 })).sort((a, b) => b.pct - a.pct);
+}
+function updateUI(prices) {
+  const res = rank(prices);
+  standings = res;
   if (!res.length) return;
-  res.sort((a, b) => b.pctChange - a.pctChange);
+  const all = res.length === Object.keys(PLAYERS).length, even = all && res[0].pct - res[res.length - 1].pct < 0.005, now = Date.now();
 
-  // Rocket race
-  const maxP = Math.max(...res.map(r => Math.abs(r.pctChange)), 0.1);
-  const rc = document.getElementById('sbRaceContainer');
+  // Cards
+  res.forEach((r, i) => {
+    const card = $("card-" + r.key);
+    card.classList.remove("is-loading");
+    card.classList.toggle("is-leader", all && !even && i === 0);
+    $("price-" + r.key).textContent = usd(r.price);
+    const badge = $("pct-" + r.key); badge.textContent = pct(r.pct); badge.className = "badge " + tone(r.pct);
+    $("chg-" + r.key).textContent = usdSigned(r.chg) + " a share";
+    $("rank-" + r.key).textContent = !all ? "" : even ? "On the grid" : RANKS[i];
+    const goal = $("goal-" + r.key);
+    if (!all) goal.textContent = "";
+    else if (even) goal.textContent = now < SEASON_OPEN ? "Waiting on the opening bell." : "Level with the field.";
+    else if (i === 0) goal.innerHTML = `Keeps the lead as long as ${r.ticker} stays above <b>${usd(r.start * (1 + res[1].pct / 100))}</b>.`;
+    else goal.innerHTML = `${r.ticker} needs to hit <b>${usd(r.start * (1 + res[0].pct / 100))}</b> to take the lead.`;
+  });
+
+  // Race: one scale for all three, from the worst pick (or the start) to the best pick (or the start)
+  const vals = res.map(r => r.pct), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = Math.max(hi - lo, 0.5), at = v => 5 + (v - lo) / span * 88;
   res.forEach(r => {
-    const w = Math.max(3, (Math.max(r.pctChange, 0) / maxP) * 75);
-    document.getElementById(`sbRocketFill-${r.key}`).style.width = w + '%';
-    const rp = document.getElementById(`sbRocketPct-${r.key}`);
-    rp.textContent = fmtP(r.pctChange); rp.style.color = r.pctChange >= 0 ? 'var(--green)' : 'var(--red)';
-    rc.appendChild(document.getElementById(`sb-lane-${r.key}`));
+    $("rocket-" + r.key).style.left = at(r.pct) + "%";
+    $("trail-" + r.key).style.width = at(r.pct) + "%";
+    const el = $("lanePct-" + r.key); el.textContent = pct(r.pct); el.className = "lane-pct " + tone(r.pct);
+    $("lanes").appendChild($("lane-" + r.key));   // the leader's lane goes on top
   });
+  document.querySelectorAll(".lane-start").forEach(el => { el.style.left = at(0) + "%"; });
 
-  const rl = ['1st Place 🥇', '2nd Place 🥈'];
-  res.forEach((r, i) => {
-    document.getElementById(`sb-rank-${r.key}`).textContent = rl[i];
-    document.getElementById(`sb-card-${r.key}`).classList.toggle('leading', i === 0);
-  });
-
-  // Thresholds
-  const leader = res[0], second = res[1];
-  res.forEach((r, i) => {
-    const el = document.getElementById(`sb-threshold-${r.key}`);
-    const p = SIDEBET_PLAYERS[r.key];
-    if (i === 0) {
-      const dropPrice = p.startPrice * (1 + second.pctChange / 100);
-      el.className = 'threshold leading-threshold';
-      el.innerHTML = `🛡️ Can drop to <span class="target-price">${fmt(dropPrice, p.isCrypto)}</span> before losing the lead`;
+  // The headline
+  if (all) {
+    const [a, b] = res, last = res[res.length - 1], gap = a.pct - b.pct, over = now >= SEASON_END;
+    if (even) {
+      $("nowKicker").textContent = now < SEASON_OPEN ? "Season two starts dead even" : "Dead even";
+      $("nowHeadline").textContent = "Nobody eats yet";
+      $("nowDetail").textContent = now < SEASON_OPEN ? "All three picks start from their Dec 31, 2026 closing price. The opening bell is Monday, Jan 4 at 9:30 AM Eastern." : "All three picks are sitting exactly on their starting price.";
+      $("nowQuip").textContent = "The grill is hot. The steaks are still in the fridge.";
     } else {
-      const needPrice = p.startPrice * (1 + leader.pctChange / 100);
-      el.className = 'threshold';
-      el.innerHTML = `🎯 ${p.ticker} needs to hit <span class="target-price">${fmt(needPrice, p.isCrypto)}</span> to take the lead`;
+      $("nowKicker").textContent = over ? "The 2027 bet is over. At the last price we have" : "If the year ended right now";
+      $("nowHeadline").textContent = a.name + " eats free";
+      $("nowDetail").textContent = `${a.ticker} is ${a.pct >= 0 ? "up" : "down"} ${Math.abs(a.pct).toFixed(2)}%, ${gap.toFixed(2)} points clear of ${b.name}.`;
+      $("nowQuip").textContent = a.pct < 0 ? "Leading by losing the least. A Steak Stakes tradition since 2026."
+        : gap < 1 ? pick(LINES_CLOSE) : pick(LINES_WIN).replace("%s", a.name) + " " + pick(LINES_LAST).replace("%s", last.name);
     }
-  });
-
-  const gap = Math.abs(leader.pctChange - second.pctChange);
-  document.getElementById('sbLeaderName').textContent = leader.name;
-  const ge = document.getElementById('sbLeaderGain');
-  ge.textContent = fmtP(leader.pctChange); ge.style.color = leader.pctChange >= 0 ? 'var(--green)' : 'var(--red)';
-  document.getElementById('sbLeaderLead').textContent = 'Leading by +' + gap.toFixed(2) + '%';
-  document.getElementById('sbLeaderQuip').textContent = gap < 1 ? leader.name + ' leads ' + rq(QUIPS_CLOSE) : leader.name + ' ' + rq(QUIPS_WIN);
+    if (!courseChosen) showCourse(even ? "HOUSE" : last.ticker);
+  }
+  renderBenchNote();
 }
 
-let lf=null;
-async function refresh(){try{const p=await fetchAll();if(Object.values(p).some(v=>v==null))document.getElementById('errorMsg').classList.add('visible');updateUI(p);updateSideBet(p);lf=new Date();document.getElementById('statusText').textContent='Last updated: '+lf.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});}catch(e){document.getElementById('errorMsg').classList.add('visible');document.getElementById('statusText').textContent='Update failed — retrying...';}}
-function tick(){if(!lf)return;const n=new Date(lf.getTime()+60000);const d=n-new Date();if(d<=0){refresh();return;}const s=Math.floor(d/1000);document.getElementById('nextUpdate').textContent=`Next update in ${s}s`;}
-refresh();setInterval(refresh,60000);setInterval(tick,1000);
+// ── The roast menu ──
+function showCourse(key) {
+  const c = ROAST[key];
+  $("courseTitle").textContent = c.title;
+  $("courseNote").textContent = c.note;
+  $("dishes").innerHTML = c.items.map(i => `<li class="dish"><div class="dish-line"><p class="dish-burn">${i.b}</p><span class="dish-stat">${i.s}</span></div><p class="dish-receipt">Receipt: ${i.r}</p></li>`).join("");
+  document.querySelectorAll(".menu-tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.course === key)));
+}
+document.querySelectorAll(".menu-tab").forEach(t => t.addEventListener("click", () => { courseChosen = true; showCourse(t.dataset.course); }));
 
-// ═══ BENCHMARKS ═══
+// ── Refresh every minute ──
+let lastPrices = {}, lastFetch = null, lastGood = null;
+async function refresh() {
+  const keys = Object.keys(PLAYERS), clock = d => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  let got;
+  try { got = await Promise.all(keys.map(k => fetchStockPrice(PLAYERS[k].ticker))); } catch (e) { got = keys.map(() => null); }
+  const fresh = got.filter(v => v != null).length;
+  keys.forEach((k, i) => { if (got[i] != null) lastPrices[k] = got[i]; });   // a pick whose price did not come keeps its last one
+  lastFetch = new Date();
+  if (fresh) lastGood = lastFetch;
+  updateUI(lastPrices);
+  $("errorMsg").hidden = fresh === keys.length;
+  $("statusDot").classList.toggle("is-off", fresh < keys.length);
+  $("statusText").textContent = fresh === keys.length ? "Prices updated " + clock(lastGood) : lastGood ? "Price feed hiccup. Showing prices from " + clock(lastGood) : "The price feed is not answering";
+  if (!lastGood) {
+    $("nowKicker").textContent = "The kitchen is backed up";
+    $("nowHeadline").textContent = "No prices yet";
+    $("nowDetail").textContent = "The price feed is not answering right now. This page tries again every minute.";
+  }
+  renderSeason();
+}
+function tick() {
+  if (!lastFetch) return;
+  const s = Math.max(0, Math.ceil((lastFetch.getTime() + 60000 - Date.now()) / 1000));
+  $("nextUpdate").textContent = "Next check in " + s + "s";
+}
+
+// ═══ BENCHMARKS: change since the Dec 31, 2026 close ═══
 const BENCHMARKS = [
   // Indices (ETFs)
-  { name: 'S&P 500 (SPY)',  ticker: 'SPY',  finnhub: 'SPY',  startPrice: 681.92, type: 'stock', emoji: '📈' },
-  { name: 'DOW (DIA)',       ticker: 'DIA',  finnhub: 'DIA',  startPrice: 480.57, type: 'stock', emoji: '📈' },
+  { name: "S&P 500 (SPY)", ticker: "SPY",  start: 723.41, type: "stock" },
+  { name: "Dow (DIA)",     ticker: "DIA",  start: 494.26, type: "stock" },
   // Mega-cap tech
-  { name: 'NVDA',       ticker: 'NVDA',   finnhub: 'NVDA',     startPrice: 186.50,   type: 'stock', emoji: '🟢' },
-  { name: 'AAPL',       ticker: 'AAPL',   finnhub: 'AAPL',     startPrice: 271.86,   type: 'stock', emoji: '🍎' },
-  { name: 'TSLA',       ticker: 'TSLA',   finnhub: 'TSLA',     startPrice: 449.72,   type: 'stock', emoji: '⚡' },
-  { name: 'AMZN',       ticker: 'AMZN',   finnhub: 'AMZN',     startPrice: 230.82,   type: 'stock', emoji: '📦' },
-  { name: 'MSFT',       ticker: 'MSFT',   finnhub: 'MSFT',     startPrice: 483.62,   type: 'stock', emoji: '🪟' },
-  { name: 'GOOG',       ticker: 'GOOG',   finnhub: 'GOOG',     startPrice: 313.80,   type: 'stock', emoji: '🔍' },
-  { name: 'META',       ticker: 'META',   finnhub: 'META',     startPrice: 660.09,   type: 'stock', emoji: '👓' },
-  // User picks & trending
-  { name: 'HIMS',       ticker: 'HIMS',   finnhub: 'HIMS',     startPrice: 32.47,    type: 'stock', emoji: '💊' },
-  { name: 'PLTR',       ticker: 'PLTR',   finnhub: 'PLTR',     startPrice: 177.75,   type: 'stock', emoji: '🛡️' },
-  { name: 'AMD',        ticker: 'AMD',    finnhub: 'AMD',      startPrice: 214.16,   type: 'stock', emoji: '🔴' },
-  // Crypto
-  { name: 'ETH',        ticker: 'ETH',    finnhub: null,        startPrice: 2971.41,  type: 'crypto', coinId: 'ethereum', emoji: '💎' },
+  { name: "NVDA", ticker: "NVDA", start: 134.85, type: "stock" },
+  { name: "AAPL", ticker: "AAPL", start: 337.33, type: "stock" },
+  { name: "TSLA", ticker: "TSLA", start: 389.99, type: "stock" },
+  { name: "AMZN", ticker: "AMZN", start: 270.02, type: "stock" },
+  { name: "MSFT", ticker: "MSFT", start: 457.31, type: "stock" },
+  { name: "GOOG", ticker: "GOOG", start: 277.68, type: "stock" },
+  { name: "META", ticker: "META", start: 703.13, type: "stock" },
+  // The usual suspects
+  { name: "HIMS", ticker: "HIMS", start: 12.00,  type: "stock" },
+  { name: "PLTR", ticker: "PLTR", start: 210.54, type: "stock" },
+  { name: "AMD",  ticker: "AMD",  start: 466.37, type: "stock" },
+  // Crypto (Dec 31, 2026 daily close, UTC)
+  { name: "Bitcoin",  ticker: "BTC", start: 49323.19, type: "crypto", coinId: "bitcoin",  pair: "BTC-USD" },
+  { name: "Ethereum", ticker: "ETH", start: 1579.37,  type: "crypto", coinId: "ethereum", pair: "ETH-USD" },
   // Commodities (ETFs)
-  { name: 'Gold (GLD)',  ticker: 'GLD',   finnhub: 'GLD',      startPrice: 396.31,   type: 'stock', emoji: '🥇' },
-  { name: 'Silver (SLV)', ticker: 'SLV', finnhub: 'SLV',      startPrice: 64.42,    type: 'stock', emoji: '🥈' },
+  { name: "Gold (GLD)",   ticker: "GLD", start: 326.88, type: "stock" },
+  { name: "Silver (SLV)", ticker: "SLV", start: 38.03,  type: "stock" },
 ];
-
 function renderBenchGrid() {
-  const grid = document.getElementById('benchGrid');
-  grid.innerHTML = '';
-  BENCHMARKS.forEach(b => {
-    const div = document.createElement('div');
-    div.className = 'bench-item';
-    div.id = `bench-${b.ticker.replace('^','')}`;
-    div.innerHTML = `<span class="bench-name">${b.emoji} ${b.name}</span><span class="bench-pct loading" id="benchPct-${b.ticker.replace('^','')}">—</span>`;
-    grid.appendChild(div);
-  });
+  $("benchGrid").innerHTML = BENCHMARKS.map(b => `<div class="bench-item"><span class="bench-name">${b.name}</span><span class="bench-pct flat" id="benchPct-${b.ticker}">...</span></div>`).join("");
 }
-
-async function fetchBenchmarkPrice(b) {
-  // Stocks & ETFs via Finnhub
-  if (b.type === 'stock' && b.finnhub) {
-    try {
-      const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${b.finnhub}&token=${FINNHUB_KEY}`);
-      const d = await r.json();
-      if (d && d.c && d.c > 0) return d.c;
-    } catch(e) {}
-  }
-  // Crypto via CoinGecko
-  if (b.type === 'crypto' && b.coinId) {
-    try {
-      const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${b.coinId}&vs_currencies=usd`);
-      const d = await r.json();
-      if (d?.[b.coinId]?.usd) return d[b.coinId].usd;
-    } catch(e) {}
-  }
-  return null;
+function renderBenchNote() {
+  const full = standings.length === Object.keys(PLAYERS).length, even = full && standings[0].pct - standings[2].pct < 0.005;
+  $("benchSub").textContent = spyPct == null || !full || even ? "Change since the Dec 31, 2026 close."
+    : "Change since the Dec 31, 2026 close. Picks beating the S&P 500 so far: " + standings.filter(r => r.pct > spyPct).length + " of 3.";
 }
-
 async function refreshBenchmarks() {
-  // Fetch in small batches to stay within Finnhub rate limits
   for (const b of BENCHMARKS) {
-    const price = await fetchBenchmarkPrice(b);
-    const el = document.getElementById(`benchPct-${b.ticker.replace('^','')}`);
-    if (!el) continue;
-    if (price == null) {
-      el.textContent = '—';
-      el.className = 'bench-pct loading';
-    } else {
-      const pct = ((price - b.startPrice) / b.startPrice) * 100;
-      el.textContent = fmtP(pct);
-      el.className = 'bench-pct ' + (pct >= 0 ? 'up' : 'down');
+    const price = b.type === "crypto" ? await fetchCryptoPrice(b.coinId, b.pair) : await fetchStockPrice(b.ticker);
+    const el = $("benchPct-" + b.ticker);
+    if (el && price != null) {
+      const p = (price / b.start - 1) * 100;
+      el.textContent = pct(p); el.className = "bench-pct " + tone(p);
+      if (b.ticker === "SPY") { spyPct = p; renderBenchNote(); }
     }
-    // Small delay between requests to respect rate limits
-    await new Promise(r => setTimeout(r, 200));
+    await new Promise(r => setTimeout(r, 200));   // a short pause between requests, to stay inside the rate limit
   }
 }
 
+renderShell();
+renderSeason();
+showCourse("HOUSE");
 renderBenchGrid();
-refreshBenchmarks();
-// Refresh benchmarks every 5 minutes (15 tickers × 200ms delay = ~3 sec per cycle)
-setInterval(refreshBenchmarks, 300000);
-
+refresh(); setInterval(refresh, 60000); setInterval(tick, 1000);
+refreshBenchmarks(); setInterval(refreshBenchmarks, 300000);   // benchmarks every 5 minutes
 </script>
 </body>
 </html>
