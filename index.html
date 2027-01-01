@@ -192,7 +192,7 @@
   <header class="mast">
     <div class="mast-top">
       <span class="mast-steak" aria-hidden="true">🥩</span>
-      <span class="mast-stamp">Season two <b>2027</b></span>
+      <span class="mast-stamp">Season three <b>2027</b></span>
     </div>
     <h1 class="mast-title"><span>Steak</span> <span>Stakes</span></h1>
     <p class="mast-sub">Winner eats free. Losers pay up.</p>
@@ -246,7 +246,7 @@
   <section class="check" aria-label="Last year's result">
     <div class="check-intro">
       <h2>Last year's check</h2>
-      <p>Season one ended at the closing bell on Dec 31, 2026. Nobody made money. Hunting lost the least, so Jay and Ryan picked up the tab.</p>
+      <p>Season two ended at the closing bell on Dec 31, 2026. Nobody made money. Hunting lost the least, so Jay and Ryan picked up the tab.</p>
     </div>
     <div class="slip">
       <p class="slip-brand">Steak Stakes</p>
@@ -458,7 +458,7 @@ function updateUI(prices) {
   if (all) {
     const [a, b] = res, last = res[res.length - 1], gap = a.pct - b.pct, over = now >= SEASON_END;
     if (even) {
-      $("nowKicker").textContent = now < SEASON_OPEN ? "Season two starts dead even" : "Dead even";
+      $("nowKicker").textContent = now < SEASON_OPEN ? "Season three starts dead even" : "Dead even";
       $("nowHeadline").textContent = "Nobody eats yet";
       $("nowDetail").textContent = now < SEASON_OPEN ? "All three picks start from their Dec 31, 2026 closing price. The opening bell is Monday, Jan 4 at 9:30 AM Eastern." : "All three picks are sitting exactly on their starting price.";
       $("nowQuip").textContent = "The grill is hot. The steaks are still in the fridge.";
@@ -466,7 +466,7 @@ function updateUI(prices) {
       $("nowKicker").textContent = over ? "The 2027 bet is over. At the last price we have" : "If the year ended right now";
       $("nowHeadline").textContent = a.name + " eats free";
       $("nowDetail").textContent = `${a.ticker} is ${a.pct >= 0 ? "up" : "down"} ${Math.abs(a.pct).toFixed(2)}%, ${gap.toFixed(2)} points clear of ${b.name}.`;
-      $("nowQuip").textContent = a.pct < 0 ? "Leading by losing the least. A Steak Stakes tradition since 2026."
+      $("nowQuip").textContent = a.pct < 0 ? "Leading by losing the least. Same as last year."
         : gap < 1 ? pick(LINES_CLOSE) : pick(LINES_WIN).replace("%s", a.name) + " " + pick(LINES_LAST).replace("%s", last.name);
     }
     if (!courseChosen) showCourse(even ? "HOUSE" : last.ticker);
